@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sky of Apologies</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(to bottom, #0b1023, #141b3a);
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    /* نجوم */
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+      animation: twinkle infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* القمر */
+    .moon {
+      position: absolute;
+      right: 40px;
+      top: 40px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff 60%, #ccc 100%);
+      box-shadow: 0 0 40px rgba(255, 255, 255, 0.4);
+    }
+
+    /* النص المتساقط */
+    .falling {
+      position: absolute;
+      top: -50px;
+      color: rgba(255, 255, 255, 0.95);
+      text-shadow: 0 0 6px rgba(255,255,255,0.7), 0 0 14px rgba(180,200,255,0.4);
+      white-space: nowrap;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0.9;
+      }
+    }
+
+    .caption {
+      position: absolute;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 20px;
+      text-align: center;
+      max-width: 600px;
+    }
+  </style>
+</head>
+<body>
+  <div class="moon"></div>
+  <div class="caption">Let the night carry every word I couldn’t say.</div>
+
+  <script>
+    const PHRASE = "i am sorry nour";
+
+    // توليد نجوم
+    for (let i = 0; i < 180; i++) {
+      const star = document.createElement("div");
+      star.className = "star";
+      const size = Math.random() * 2.5 + 0.5;
+      star.style.width = size + "px";
+      star.style.height = size + "px";
+      star.style.left = Math.random() * 100 + "vw";
+      star.style.top = Math.random() * 100 + "vh";
+      const duration = Math.random() * 3 + 2;
+      const delay = Math.random() * 6;
+      star.style.animationDuration = duration + "s";
+      star.style.animationDelay = delay + "s";
+      document.body.appendChild(star);
+    }
+
+    // إنشاء النصوص المتساقطة
+    function createFallingText() {
+      const text = document.createElement("div");
+      text.className = "falling";
+      text.textContent = PHRASE;
+      text.style.left = Math.random() * 90 + "vw";
+      text.style.fontSize = (16 + Math.random() * 20) + "px";
+      const duration = 6 + Math.random() * 8;
+      text.style.animationDuration = duration + "s";
+      document.body.appendChild(text);
+
+      // مسح النص بعد نزوله
+      setTimeout(() => text.remove(), duration * 1000);
+    }
+
+    // تساقط مستمر
+    setInterval(createFallingText, 800);
+  </script>
+</body>
+</html>
